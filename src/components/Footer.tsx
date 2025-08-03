@@ -177,9 +177,7 @@ const Footer = () => {
                 <a href="#" className="text-slate-300 hover:text-cyan-400 text-sm transition-colors duration-200 hover:underline">
                   Terms of Service
                 </a>
-                <a href="#" className="text-slate-300 hover:text-cyan-400 text-sm transition-colors duration-200 hover:underline">
-                  Cookie Policy
-                </a>
+                
               </div>
               <button
                 onClick={scrollToTop}

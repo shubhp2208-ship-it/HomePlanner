@@ -132,32 +132,7 @@ const Header = () => {
         }
       ]
     },
-    'Design Ideas': {
-      icon: '💡',
-      description: 'Innovative design concepts and solutions',
-      categories: [
-        {
-          title: 'Technical Design',
-          badge: 'Advanced',
-          items: [
-            { name: 'Engineering Drawings', href: '/design/engineering-drawing', description: 'Precise technical blueprints', icon: '📐' },
-            { name: 'Structural Architecture', href: '/design/structural-architecture', description: 'Complex structural designs', icon: '🏗️' },
-            { name: '3D Modeling', href: '/design/3d-modeling', description: 'Realistic 3D visualizations', icon: '🖥️' },
-            { name: 'Blueprint Design', href: '/design/blueprint-design', description: 'Detailed construction plans', icon: '📋' }
-          ]
-        },
-        {
-          title: 'Creative Solutions',
-          badge: 'Innovative',
-          items: [
-            { name: 'Concept Development', href: '/design/concept-design', description: 'Creative design concepts', icon: '💭' },
-            { name: 'Space Planning', href: '/design/space-planning', description: 'Optimal space utilization', icon: '📏' },
-            { name: 'Color Consultation', href: '/design/color-schemes', description: 'Professional color palettes', icon: '🎨' },
-            { name: 'Material Selection', href: '/design/material-selection', description: 'Premium material choices', icon: '🧱' }
-          ]
-        }
-      ]
-    },
+   
     'Other Services': {
       icon: '🛠️',
       description: 'Comprehensive support and marketplace',
@@ -194,16 +169,13 @@ const Header = () => {
           items: [
             { name: 'Cost Calculator', href: '/tools/cost-calculator', description: 'Accurate project estimates', icon: '🧮' },
             { name: 'Project Planner', href: '/tools/project-planner', description: 'Timeline management', icon: '📅' },
-            { name: 'Material Calculator', href: '/tools/material-calculator', description: 'Material quantity estimates', icon: '📐' },
-            { name: 'Design Tools', href: '/tools/design-tools', description: 'Professional design software', icon: '🎨' }
+            
           ]
         },
         {
           title: 'Community',
           badge: 'Growing',
           items: [
-            { name: 'Referral Program', href: '/community/refer-friend', description: 'Earn rewards for referrals', icon: '🎁' },
-            { name: 'Partnership Program', href: '/community/partner', description: 'Business collaboration', icon: '🤝' },
             { name: 'Career Opportunities', href: '/community/career', description: 'Join our team', icon: '💼' },
             { name: 'Success Stories', href: '/community/success-stories', description: 'Client testimonials', icon: '⭐' }
           ]
@@ -217,8 +189,7 @@ const Header = () => {
     { name: 'Architecture', href: '#architecture', hasDropdown: true },
     { name: 'Interior', href: '#interior', hasDropdown: true },
     { name: 'Construction', href: '#construction', hasDropdown: true },
-    { name: 'Design Ideas', href: '#design-ideas', hasDropdown: true },
-    { name: 'Other Services', href: '#other-services', hasDropdown: true },
+    // { name: 'Other Services', href: '#other-services', hasDropdown: true },
     { name: 'More', href: '#more', hasDropdown: true },
   ];
 
@@ -275,7 +246,7 @@ const Header = () => {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <div className="flex items-center space-x-2 group">
-            <div className="relative h-40 w-40 rounded-xl overflow-hidden shadow-lg">
+            <div className="relative h-25 w-40 rounded-xl overflow-hidden shadow-lg">
               <img
                 src="/image.png"
                 alt="HomeTown Logo"
@@ -284,6 +255,7 @@ const Header = () => {
                   e.currentTarget.style.display = 'none';
                   e.currentTarget.nextElementSibling?.classList.remove('hidden');
                 }}
+                style={{height:"70px"}}
               />
               <Home className="h-8 w-8 text-blue-400 hidden" />
             </div>
@@ -394,7 +366,7 @@ const Header = () => {
                       </div>
                       
                       {/* Footer Section */}
-                      <div className="pt-2 border-t border-gray-700/50">
+                      {/* <div className="pt-2 border-t border-gray-700/50">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center space-x-2">
                             <div className="flex space-x-1">
@@ -414,7 +386,7 @@ const Header = () => {
                             <ChevronDown className="h-3 w-3 transform rotate-[-90deg] group-hover:translate-x-0.5 transition-transform duration-300" />
                           </a>
                         </div>
-                      </div>
+                      </div> */}
                     </div>
                   </div>
                 )}

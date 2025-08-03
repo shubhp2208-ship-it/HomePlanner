@@ -1,5 +1,11 @@
 import React, { useState } from 'react';
 import { X, Eye, EyeOff, Mail, Lock, User, Phone, Home } from 'lucide-react';
+import { useNavigate } from "react-router-dom";
+import Api from '../helper/api';
+import { loadingService } from "../helper/observer";
+import AuthApi from '../helper/authApi'; // Assuming you have an AuthApi for handling API requests
+import { toast } from "react-toastify";
+
 
 interface LoginProps {
   isOpen: boolean;
@@ -7,6 +13,7 @@ interface LoginProps {
 }
 
 const Login: React.FC<LoginProps> = ({ isOpen, onClose }) => {
+    const navigate = useNavigate();
   const [isSignUp, setIsSignUp] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -50,11 +57,11 @@ const Login: React.FC<LoginProps> = ({ isOpen, onClose }) => {
       newErrors.email = 'Email is invalid';
     }
 
-    if (!formData.password) {
-      newErrors.password = 'Password is required';
-    } else if (formData.password.length < 6) {
-      newErrors.password = 'Password must be at least 6 characters';
-    }
+    // if (!formData.password) {
+    //   newErrors.password = 'Password is required';
+    // } else if (formData.password.length < 6) {
+    //   newErrors.password = 'Password must be at least 6 characters';
+    // }
 
     if (isSignUp && formData.password !== formData.confirmPassword) {
       newErrors.confirmPassword = 'Passwords do not match';
@@ -78,22 +85,34 @@ const Login: React.FC<LoginProps> = ({ isOpen, onClose }) => {
     setIsLoading(true);
     
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      
-      if (isSignUp) {
-        console.log('Sign Up:', formData);
-        alert('Account created successfully! Please check your email for verification.');
+    
+      loadingService.next(true);
+        const payload = { email: formData.email, password: formData.password };
+      // console.log("payload", payload)
+      const { data, message, status } = await AuthApi.loginpost(Api.loginUrl, payload);
+      loadingService.next(false);
+
+    
+      if (data.status_code != 401) {
+        localStorage.setItem("userdata", JSON.stringify(data));
+        toast.success('Signed in successfully!');
+        if (data && data.data.role == "9") {
+        // Redirect to employee dashboard if role is 1
+          navigate(`/admin-dashboard`);
+        } else {
+          navigate(`/constructor-dashboard`);
+        }
       } else {
-        console.log('Sign In:', { email: formData.email, password: formData.password });
-        alert('Signed in successfully!');
-      }
+        console.log(message);
+        console.log(status);
+        toast.error(message);
+    }
       
       onClose();
       resetForm();
     } catch (error) {
       console.error('Authentication error:', error);
-      alert('An error occurred. Please try again.');
+      toast.error('An error occurred. Please try again.');
     } finally {
       setIsLoading(false);
     }

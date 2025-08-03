@@ -20,9 +20,33 @@ const Contact = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Form submitted:', formData);
-    // Handle form submission here
-  };
+
+    // Your static WhatsApp number (in international format, without + or spaces)
+    const whatsappNumber = "918871788069"; // Example: India number +91 9876543210
+
+    // Create message text
+    const message = `*New Contact Form Submission:*
+    Name: ${formData.name}
+    Email: ${formData.email}
+    Phone: ${formData.phone}
+    Service: ${formData.service}
+    Message: ${formData.message}`;
+
+      // Encode for URL
+      const encodedMessage = encodeURIComponent(message);
+
+      // Open WhatsApp
+      window.open(`https://wa.me/${whatsappNumber}?text=${encodedMessage}`, "_blank");
+      // Clear form fields after sending
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        service: "",
+        message: ""
+      });
+    };
+
 
   const contactInfo = [
     {
@@ -211,19 +235,7 @@ const Contact = () => {
               </div>
             ))}
 
-            {/* Map Placeholder */}
-            <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-r from-slate-100 to-gray-100 rounded-2xl"></div>
-              <div className="relative bg-gradient-to-r from-slate-50 to-gray-50 h-64 rounded-2xl flex items-center justify-center shadow-lg">
-                <div className="text-center">
-                  <div className="bg-gradient-to-r from-amber-500 to-orange-600 p-4 rounded-full mb-4 mx-auto w-16 h-16 flex items-center justify-center">
-                    <MapPin className="h-8 w-8 text-white" />
-                  </div>
-                  <p className="text-slate-700 font-semibold text-lg">Interactive Map</p>
-                  <p className="text-slate-500">Visit our office location</p>
-                </div>
-              </div>
-            </div>
+            
           </div>
         </div>
       </div>
